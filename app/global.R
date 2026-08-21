@@ -14,14 +14,14 @@ library(leaflet)
 library(plotly)
 library(DT)
 library(dplyr)
-library(sf)
+# tryCatch(library(sf), error = function(e) NULL)
 
 
 # =====================================================================
 # 1 | KONFIGURASI
 # =====================================================================
 # GANTI GH_USER dengan username GitHub Anda.
-GH_USER   <- "andini-dwi"
+GH_USER   <- "annkdr"
 GH_REPO   <- "sesar-lembang-hazard"
 GH_BRANCH <- "main"
 
@@ -188,45 +188,20 @@ MAG_MAX   <- if (!is.null(katalog)) ceiling(max(katalog$mag, na.rm = TRUE)*10)/1
 
 
 # =====================================================================
-# 6 | GEOMETRI: TRACE SESAR DAN ZONA BUFFER
+# 6 | GEOMETRI (sudah dihitung oleh 04_siapkan_geometri.R)
 # =====================================================================
-trace_sf <- NULL; buffer_sf <- NULL
+trace_ll <- baca("trace_lonlat.csv")
 
-if (!is.null(trace_tab)) {
-  nm <- names(trace_tab)
-  # File hasil ekspor bisa berisi lon/lat (sudah dikonversi) atau X/Y
-  # (masih UTM 48S). Keduanya ditangani.
-  i_lon <- grep("^lon|^bujur", nm, ignore.case = TRUE)
-  i_lat <- grep("^lat|^lintang", nm, ignore.case = TRUE)
-
-  if (length(i_lon) && length(i_lat)) {
-    koor <- as.matrix(trace_tab[, c(nm[i_lon[1]], nm[i_lat[1]])])
-    crs_asal <- 4326
-  } else {
-    koor <- as.matrix(trace_tab[, c("X", "Y")])
-    crs_asal <- 32748          # UTM Zone 48S, satuan meter
-  }
-
-  trace_sf <- st_sfc(st_linestring(koor), crs = crs_asal)
-
-  # Buffer WAJIB dihitung dalam CRS bersatuan meter. Kalau dilakukan
-  # pada CRS derajat, angka 25000 diartikan 25.000 derajat -- padahal
-  # keliling Bumi hanya 360 derajat.
-  buffer_sf <- trace_sf |>
-    st_transform(32748) |>
-    st_buffer(BUFFER * 1000) |>
-    st_transform(4326)
-
-  trace_sf <- st_transform(trace_sf, 4326)
+baca_geojson <- function(nama) {
+  tryCatch(paste(readLines(alamat(nama), warn = FALSE), collapse = ""),
+           error = function(e) {
+             warning("Gagal memuat ", nama, ": ", conditionMessage(e))
+             NULL
+           })
 }
 
-# Basemap administrasi kabupaten/kota (hasil preprocessing Colab)
-kab_sf <- tryCatch({
-  u <- if (SUMBER == "lokal") file.path(FOLDER_LOKAL, "jabar_kabupaten.geojson")
-       else sprintf("https://raw.githubusercontent.com/%s/%s/%s/data/jabar_kabupaten.geojson",
-                    GH_USER, GH_REPO, GH_BRANCH)
-  st_read(u, quiet = TRUE)
-}, error = function(e) NULL)
+buffer_gj <- baca_geojson("buffer_25km.geojson")
+kab_gj    <- baca_geojson("jabar_kabupaten_ringkas.geojson")
 
 
 # =====================================================================

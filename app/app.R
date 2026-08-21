@@ -547,23 +547,20 @@ server <- function(input, output, session) {
     prox <- leafletProxy("peta") |> clearGroup("titik") |>
       clearGroup("geom") |> clearControls()
 
-    if ("kab" %in% input$f_layer && !is.null(kab_sf)) {
-      prox <- prox |> addPolygons(
-        data = kab_sf, group = "geom",
-        fillColor = "transparent", color = "#95A5A6",
-        weight = 1, opacity = 0.7,
-        label = ~as.character(kab_sf[[1]]))
+    if ("kab" %in% input$f_layer && !is.null(kab_gj)) {
+      prox <- prox |> addGeoJSON(
+        kab_gj, group = "geom",
+        fill = FALSE, color = "#95A5A6", weight = 1, opacity = 0.7)
     }
-    if ("buffer" %in% input$f_layer && !is.null(buffer_sf)) {
-      prox <- prox |> addPolygons(
-        data = buffer_sf, group = "geom",
+    if ("buffer" %in% input$f_layer && !is.null(buffer_gj)) {
+      prox <- prox |> addGeoJSON(
+        buffer_gj, group = "geom",
         fillColor = WARNA$utama, fillOpacity = 0.08,
-        color = WARNA$utama, weight = 1.5, dashArray = "5,5",
-        label = paste("Zona buffer", BUFFER, "km"))
+        color = WARNA$utama, weight = 1.5, dashArray = "5,5")
     }
-    if ("sesar" %in% input$f_layer && !is.null(trace_sf)) {
+    if ("sesar" %in% input$f_layer && !is.null(trace_ll)) {
       prox <- prox |> addPolylines(
-        data = trace_sf, group = "geom",
+        lng = trace_ll$lon, lat = trace_ll$lat, group = "geom",
         color = WARNA$aksen, weight = 4, opacity = 0.9,
         label = "Sesar Lembang")
     }

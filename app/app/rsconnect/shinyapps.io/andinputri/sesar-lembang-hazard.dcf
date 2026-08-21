@@ -1,0 +1,12 @@
+name: sesar-lembang-hazard
+title:
+username: andinputri
+account: andinputri
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17738738
+bundleId: 12446132
+url: https://andinputri.shinyapps.io/sesar-lembang-hazard/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
