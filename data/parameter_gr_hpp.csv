@@ -1,0 +1,14 @@
+"Parameter","Nilai"
+"Buffer (km)",25
+"Panjang trace (km)",29.82
+"N mainshock buffer",89
+"T (tahun)",17.57
+"Mc",2.7
+"N di atas Mc",52
+"b-value",0.8951
+"sd b (Shi & Bolt)",0.1185
+"b CI bawah (boot)",0.709
+"b CI atas (boot)",1.164
+"a-value tahunan",2.8879
+"Mmax (PuSGeN)",7
+"Slip rate (mm/th)",4.5

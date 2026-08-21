@@ -1,0 +1,14 @@
+# File biner - tidak perlu di GitHub
+*.xlsx
+*.xls
+*.rds
+*.RData
+
+# File sementara R
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# File sistem
+.DS_Store
+Thumbs.db
