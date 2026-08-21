@@ -14,7 +14,7 @@ library(leaflet)
 library(plotly)
 library(DT)
 library(dplyr)
-# tryCatch(library(sf), error = function(e) NULL)
+
 
 
 # =====================================================================
@@ -186,9 +186,8 @@ TAHUN_MAX <- if (!is.null(katalog)) max(katalog$tahun, na.rm = TRUE) else 2026
 MAG_MIN   <- if (!is.null(katalog)) floor(min(katalog$mag, na.rm = TRUE)*10)/10 else 1.3
 MAG_MAX   <- if (!is.null(katalog)) ceiling(max(katalog$mag, na.rm = TRUE)*10)/10 else 4.8
 
-
 # =====================================================================
-# 6 | GEOMETRI (sudah dihitung oleh 04_siapkan_geometri.R)
+# 6 | GEOMETRI (dihitung oleh 04_siapkan_geometri.R)
 # =====================================================================
 trace_ll <- baca("trace_lonlat.csv")
 
@@ -203,8 +202,6 @@ baca_geojson <- function(nama) {
 buffer_gj <- baca_geojson("buffer_25km.geojson")
 kab_gj    <- baca_geojson("jabar_kabupaten_ringkas.geojson")
 
-
-# =====================================================================
 # 7 | TEMA WARNA
 # =====================================================================
 WARNA <- list(
